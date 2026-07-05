@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Materi SMA Interaktif</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    .container {
+        margin: 20px auto;
+        max-width: 900px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: white;
+        color: black;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        background: yellow;
+    }
+
+    .content {
+        margin-top: 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+    }
+
+    .show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>📚 Materi Bahasan Pelajaran TKA SMA</h1>
+
+<div class="container" id="mapel"></div>
+<div class="container content" id="bab"></div>
+<div class="container content" id="subbab"></div>
+
+<script>
+const data = {
+
+"Matematika": {
+    "Aljabar": ["Persamaan dan Pertidaksamaan Linear", "Fungsi", "Barisan dan Deret"],
+    "Bilangan": ["Bilangan Real"],
+    "Data dan Peluang": ["Penyajian Data", "Ukuran Pemusatan"],
+    "Trigonometri": ["Perbandingan Trigonometri"],
+    "Geometri dan Pengukuran": ["Objek Geometri", "Pengukuran", "Transformasi"]
+},
+
+"Bahasa Indonesia": {
+    "Teks": ["Teks Deskripsi", "Teks Eksposisi", "Teks Argumentasi"],
+    "Sastra": ["Puisi", "Cerpen", "Drama"]
+},
+
+"Bahasa Inggris": {
+    "Grammar": ["Tenses", "Passive Voice", "Conditional"],
+    "Text": ["Narrative", "Descriptive", "Recount"]
+},
+
+"Matematika Tingkat Lanjut": {
+    "Kalkulus": ["Limit", "Turunan", "Integral"],
+"Aljabar": ["Matriks", "Polinomial", "Fungsi"],
+"Geometri dan Pengukuran": ["Vektor", "Lingkaran", "Transformasi"],
+    "Statistika": ["Distribusi", "Peluang", "Inferensi"]
+},
+
+"Fisika": {
+    "Mekanika": ["Gerak", "Hukum Newton"],
+    "Energi": ["Usaha", "Energi", "Momentum"]
+},
+
+"Kimia": {
+    "Struktur Atom": ["Atom", "Ion", "Konfigurasi Elektron"],
+    "Reaksi": ["Stoikiometri", "Asam Basa"]
+},
+
+"Biologi": {
+    "Sel": ["Struktur Sel", "Fungsi Organel"],
+    "Genetika": ["DNA", "Pewarisan Sifat"]
+},
+
+"Ekonomi": {
+    "Mikro": ["Permintaan", "Penawaran"],
+    "Makro": ["Inflasi", "Pertumbuhan"]
+},
+
+"Sejarah": {
+    "Indonesia": ["Praaksara", "Kerajaan", "Kemerdekaan"],
+    "Dunia": ["Perang Dunia", "Revolusi"]
+},
+
+"Sosiologi": {
+    "Interaksi": ["Sosialisasi", "Kelompok Sosial"],
+    "Perubahan": ["Modernisasi", "Globalisasi"]
+},
+
+"Geografi": {
+    "Fisik": ["Litosfer", "Atmosfer"],
+    "Sosial": ["Penduduk", "Wilayah"]
+},
+
+"Pendidikan Pancasila": {
+    "Nilai": ["Ketuhanan", "Kemanusiaan"],
+    "Kewarganegaraan": ["Hak", "Kewajiban"]
+},
+
+"Antropologi": {
+    "Budaya": ["Tradisi", "Nilai Budaya"],
+    "Masyarakat": ["Struktur Sosial"]
+},
+
+"Bahasa Jerman": {
+    "Dasar": ["Perkenalan", "Kosakata"],
+    "Grammar": ["Artikel", "Konjugasi"]
+},
+
+"Bahasa Jepang": {
+    "Dasar": ["Hiragana", "Katakana"],
+    "Percakapan": ["Perkenalan", "Sehari-hari"]
+},
+
+"Bahasa Korea": {
+    "Dasar": ["Hangul", "Kosakata"],
+    "Percakapan": ["Sapaan", "Dialog"]
+},
+
+"Bahasa Arab": {
+    "Dasar": ["Huruf Hijaiyah", "Kosakata"],
+    "Tata Bahasa": ["Fi'il", "Isim"]
+},
+
+"Bahasa Inggris Tingkat Lanjut": {
+    "Advanced Grammar": ["Clause", "Advanced Tenses"],
+    "Academic Text": ["Essay", "Report"]
+}
+
+};
+
+const mapelDiv = document.getElementById("mapel");
+const babDiv = document.getElementById("bab");
+const subbabDiv = document.getElementById("subbab");
+
+// tampil mapel
+Object.keys(data).forEach(mapel => {
+    let btn = document.createElement("button");
+    btn.innerText = mapel;
+    btn.className = "btn";
+
+    btn.onclick = () => {
+        showBab(mapel);
+    };
+
+    mapelDiv.appendChild(btn);
+});
+
+// tampil BAB
+function showBab(mapel) {
+    babDiv.innerHTML = "<h2>BAB</h2>";
+    subbabDiv.innerHTML = "";
+    babDiv.classList.add("show");
+
+    Object.keys(data[mapel]).forEach(bab => {
+        let btn = document.createElement("button");
+        btn.innerText = bab;
+        btn.className = "btn";
+
+        btn.onclick = () => {
+            showSubBab(mapel, bab);
+        };
+
+        babDiv.appendChild(btn);
+    });
+}
+
+// tampil SubBAB
+function showSubBab(mapel, bab) {
+    subbabDiv.innerHTML = "<h2>Sub BAB</h2>";
+    subbabDiv.classList.add("show");
+
+    data[mapel][bab].forEach(sub => {
+        let btn = document.createElement("button");
+        btn.innerText = sub;
+        btn.className = "btn";
+
+        subbabDiv.appendChild(btn);
+    });
+}
+</script>
+
+</body>
+</html>
